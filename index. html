@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Naody Nessa Billa</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fffaf5; --pink:#f3dce2; --rose:#b77d8d;
+  --darkrose:#805463; --text:#59454c; --line:#ead4dc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;background:#f6e9ec;color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
+.hide{display:none!important}
+.card{
+  width:100%;max-width:480px;min-height:590px;background:var(--cream);
+  border:1px solid #f0e3e5;border-radius:24px;padding:42px 30px;
+  text-align:center;position:relative;box-shadow:0 14px 40px #9d6b7a12;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+.card:before{content:"";position:absolute;inset:12px;border:1px solid var(--line);border-radius:17px;pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#a47a88;margin:12px 0}
+h1,h2{font-family:'Playfair Display',serif;font-weight:400}
+h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:15px 0}
+.script{font-family:'Parisienne',cursive;font-size:48px;color:var(--rose);line-height:1.2}
+.copy{font-size:15px;line-height:1.85;margin:14px auto;max-width:340px}
+.flower{font-size:32px;color:#c99ba8;margin:14px}
+.btn{
+  display:inline-block;margin-top:16px;padding:12px 24px;border-radius:30px;
+  background:var(--darkrose);color:white;border:0;font:500 13px 'DM Sans',sans-serif;
+  cursor:pointer;transition:.2s;position:relative;z-index:2;
+}
+.btn:hover{background:#9b7180;transform:translateY(-2px)}
+.btn.secondary{background:#f2e2e7;color:var(--darkrose);margin-top:10px}
+.note{font-size:12px;color:#a47a88;margin:12px}
+
+/* KEYPAD / TOMBOL PIN */
+.pin-dots{
+  display:flex;justify-content:center;gap:12px;margin:18px 0 10px;
+}
+.dot{
+  width:14px;height:14px;border-radius:50%;
+  border:1.5px solid var(--rose);background:transparent;transition:.2s;
+}
+.dot.filled{background:var(--darkrose);border-color:var(--darkrose);transform:scale(1.1)}
+.keypad{
+  display:grid;grid-template-columns:repeat(3,64px);gap:12px;
+  justify-content:center;margin:16px auto;position:relative;z-index:2;
+}
+.key{
+  width:64px;height:64px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--darkrose);font-size:20px;font-weight:500;
+  cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 10px #9d6b7a0d;
+}
+.key:hover{background:#f9eef1;transform:scale(1.05)}
+.key:active{transform:scale(0.95);background:var(--pink)}
+.key.action{font-size:14px;background:#fcf4f6;color:#9b7180}
+
+/* KARTU TANGGAL SPESIAL */
+.date-badge{
+  background:#fff;border:1px dashed var(--rose);border-radius:16px;
+  padding:20px 28px;margin:18px 0;box-shadow:0 8px 20px #9d6b7a0e;
+}
+.date-badge span{
+  display:block;font-family:'Playfair Display',serif;
+  font-size:24px;color:var(--darkrose);letter-spacing:1px;font-weight:500;
+}
+
+/* STYLE BINGKAI FOTO POLAROID */
+.photo-frame{
+  background:#fff;padding:12px 12px 18px;border-radius:12px;
+  border:1px solid #f0e3e5;box-shadow:0 10px 25px #9d6b7a18;
+  width:100%;max-width:250px;margin:18px auto 10px;
+  transform:rotate(-2deg);transition:transform .3s ease;
+}
+.photo-frame:hover{transform:rotate(0deg) scale(1.02)}
+.photo-frame img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  border-radius:6px;display:block;background:#f6e9ec;
+}
+.photo-caption{
+  font-family:'Parisienne',cursive;font-size:25px;
+  color:var(--rose);margin-top:10px;line-height:1;
+}
+
+/* GALERI BANYAK FOTO */
+.gallery-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  width:100%;margin:16px 0;
+}
+.gallery-grid .photo-frame{
+  margin:0;padding:8px 8px 14px;max-width:100%;
+}
+.gallery-grid .photo-frame:nth-child(odd){transform:rotate(-2deg)}
+.gallery-grid .photo-frame:nth-child(even){transform:rotate(2deg)}
+.gallery-grid .photo-frame:hover{transform:rotate(0deg) scale(1.03)}
+.gallery-grid .photo-caption{font-size:20px;margin-top:8px}
+
+.paper{
+  text-align:left;background:#fffdf9;border:1px solid #f0e3e5;
+  border-radius:14px;padding:24px 22px;margin:20px 0;line-height:1.85;font-size:14px;
+  width:100%;
+}
+.paper h2{text-align:center;font-size:26px;color:var(--darkrose);margin-bottom:18px}
+.paper p{margin-bottom:15px}
+.signature{text-align:right;font-family:'Parisienne',cursive;font-size:30px;color:var(--rose);margin-top:18px}
+.fade{animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:420px){
+  .card{padding:32px 20px;min-height:570px}
+  .paper{padding:20px 17px}
+  .copy{font-size:14px}
+  .keypad{grid-template-columns:repeat(3,58px);gap:10px}
+  .key{width:58px;height:58px}
+}
+</style>
+</head>
+<body>
+
+<!-- LAYAR 1: PEMBUKA -->
+<section class="screen" id="page1">
+ <div class="card">
+  <p class="eyebrow">a little something for you</p>
+  <div class="flower">୨୧</div>
+  <h1>Happy Birthday,<br>Naody Nessa Billa</h1>
+  <p class="copy">A small little letter for someone who deserves a lovely day, and lots of reasons to smile.</p>
+  <p class="script">just for you ♡</p>
+  <button class="btn" onclick="showPage('page2')">Open your letter</button>
+  <p class="note">take your time, it's a little surprise</p>
+ </div>
+</section>
+
+<!-- LAYAR 2: PASSWORD TOMBOL PIN -->
+<section class="screen hide" id="page2">
+ <div class="card">
+  <p class="eyebrow">a tiny secret</p>
+  <h2 style="font-size:30px;margin:8px 0;color:var(--darkrose)">One little lock</h2>
+  <p class="copy" style="margin:6px auto">Tap the 6-digit secret date to unlock your surprise.</p>
+  
+  <!-- Indikator Titik PIN -->
+  <div class="pin-dots" id="dots">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+  <p class="note" id="message" style="min-height:18px;margin:4px 0">hint: tanggal lahirmu (DDMMYY)</p>
+
+  <!-- Tombol Angka yang Bisa Dipencet -->
+  <div class="keypad">
+    <button class="key" onclick="pressKey('1')">1</button>
+    <button class="key" onclick="pressKey('2')">2</button>
+    <button class="key" onclick="pressKey('3')">3</button>
+    <button class="key" onclick="pressKey('4')">4</button>
+    <button class="key" onclick="pressKey('5')">5</button>
+    <button class="key" onclick="pressKey('6')">6</button>
+    <button class="key" onclick="pressKey('7')">7</button>
+    <button class="key" onclick="pressKey('8')">8</button>
+    <button class="key" onclick="pressKey('9')">9</button>
+    <button class="key action" onclick="clearPin()">Clear</button>
+    <button class="key" onclick="pressKey('0')">0</button>
+    <button class="key action" onclick="delKey()">⌫</button>
+  </div>
+
+  <button class="btn secondary" onclick="showPage('page1')">Go back</button>
+ </div>
+</section>
+
+<!-- LAYAR 3: UCAPAN TANGGAL SPESIAL -->
+<section class="screen hide" id="page3">
+ <div class="card">
+  <p class="eyebrow">a special milestone</p>
+  <div class="flower">✨</div>
+  <h2 style="font-size:30px;color:var(--darkrose)">Celebrating You</h2>
+  <div class="date-badge">
+    <span>04 - Desember - 2009</span>
+  </div>
+  <p class="copy">Selamat ulang tahun yang ke-17, <b>Naody Nessa Billa</b>! Hari di mana dunia kedatangan seseorang yang begitu manis dan berharga.</p>
+  <p class="script">Sweet Seventeen ♡</p>
+  <button class="btn" onclick="showPage('page4')">Read your letter</button>
+ </div>
+</section>
+
+<!-- LAYAR 4: SURAT UCAPAN & FOTO UTAMA -->
+<section class="screen hide" id="page4">
+ <div class="card">
+  <p class="eyebrow">written with warm wishes</p>
+  <h2 class="script" style="margin-top:15px">Dear Naody Nessa Billa,</h2>
+
+  <!-- TEMPAT FOTO UTAMA -->
+  <div class="photo-frame">
+    <!-- Ganti link src di bawah ini dengan nama file foto (misal: "foto1.jpg") -->
+    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80" alt="Naody Nessa Billa">
+    <p class="photo-caption">Naody Nessa Billa ♡</p>
+  </div>
+
+  <div class="paper">
+   <h2>Happy birthday 🤍</h2>
+   <p>Hari ini, 04 Desember, adalah hari di mana seseorang yang cukup berharga dalam hidupku bertambah usia. Mungkin kita bukan orang yang selalu bersama setiap waktu, bukan juga seseorang yang punya hubungan lebih dari sekadar teman, tapi aku tetap bersyukur karena pernah mengenal seseorang seperti kamu, Naody.</p>
+   <p>Di hari spesialmu ini, aku berharap semesta selalu punya cara untuk membuatmu bahagia, bahkan di hari-hari ketika kamu sendiri lupa bagaimana caranya tersenyum. Semoga hal-hal baik selalu menemukan jalan menuju hidupmu, dan semoga setiap langkah yang kamu ambil membawa kamu lebih dekat dengan apa yang selama ini kamu impikan.</p>
+   <p>Aku berharap kamu selalu dikelilingi orang-orang yang tulus, orang-orang yang menghargai keberadaanmu tanpa harus kamu berusaha menjadi seseorang yang berbeda. Semoga kamu selalu punya tempat untuk pulang ketika dunia terasa terlalu melelahkan, punya seseorang untuk bercerita ketika pikiranmu terlalu ramai, dan punya cukup alasan untuk tetap percaya bahwa hidup masih menyimpan banyak hal indah yang belum kamu temui.</p>
+   <p>Terima kasih sudah menjadi bagian kecil dari cerita hidupku. Mungkin kehadiranmu tidak selalu disadari setiap saat, tapi bukan berarti keberadaanmu tidak berarti. Ada orang-orang yang datang hanya sebentar, tetapi meninggalkan kesan yang cukup lama.</p>
+   <p>Di umur yang baru ini, jangan terlalu keras pada dirimu sendiri. Kamu tidak harus selalu kuat, tidak harus selalu baik-baik saja, dan tidak harus selalu tahu ke mana hidup akan membawamu. Tidak apa-apa jika sesekali merasa lelah. Hidup bukan perlombaan tentang siapa yang paling cepat sampai, melainkan perjalanan tentang bagaimana kita tetap bertumbuh meskipun jalannya tidak selalu mudah.</p>
+   <p>Semoga kamu tidak hanya bertambah usia, tetapi juga bertambah bahagia, bertambah bijaksana, dan semakin mengenal dirimu sendiri. Semoga hal-hal yang pernah membuatmu sedih perlahan tergantikan oleh kebahagiaan yang jauh lebih besar. Semoga semua doa yang belum sempat kamu ceritakan kepada siapa pun bisa menemukan jalannya untuk menjadi nyata.</p>
+   <p>And lastly, I hope life treats you kindly. I hope you find happiness in the smallest things, peace in the busiest days, and hope even when things don't go as planned.</p>
+   <p>Once again, happy birthday Naody Nessa Billa. Stay healthy, stay happy, and never forget that you deserve all the good things this world has to offer.</p>
+   <p>Enjoy your day, and keep being you. 🤍</p>
+   <div class="signature">from a friend ♡</div>
+  </div>
+  <button class="btn" onclick="showPage('page5')">See your snapshots 📸</button>
+ </div>
+</section>
+
+<!-- LAYAR 5: GALERI TAMBAHAN FOTO -->
+<section class="screen hide" id="page5">
+ <div class="card">
+  <p class="eyebrow">sweet little moments</p>
+  <h2 style="font-size:30px;color:var(--darkrose);margin-bottom:6px">Pretty Memories</h2>
+  <p class="copy" style="margin:4px auto 12px">A few frames of someone who deserves all the happiness in the world.</p>
+
+  <!-- GANTI LINK SRC DI BAWAH DENGAN FOTO-FOTO NAODY -->
+  <div class="gallery-grid">
+    <div class="photo-frame">
+      <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80" alt="Foto 1">
+      <p class="photo-caption">always shining ✨</p>
+    </div>
+    <div class="photo-frame">
+      <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" alt="Foto 2">
+      <p class="photo-caption">sweetest smile ♡</p>
+    </div>
+    <div class="photo-frame">
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" alt="Foto 3">
+      <p class="photo-caption">lovely days 🌷</p>
+    </div>
+    <div class="photo-frame">
+      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" alt="Foto 4">
+      <p class="photo-caption">december girl 🎀</p>
+    </div>
+  </div>
+
+  <button class="btn" onclick="showPage('page6')">One last thing</button>
+ </div>
+</section>
+
+<!-- LAYAR 6: PENUTUP -->
+<section class="screen hide" id="page6">
+ <div class="card">
+  <p class="eyebrow">and one last wish</p>
+  <div class="flower">✿</div>
+  <h1 style="font-size:40px">Make a wish</h1>
+  <p class="copy">Semoga hari-harimu dipenuhi hal-hal kecil yang bikin senyum, orang-orang yang tulus, dan kejutan manis yang nggak kamu sangka.</p>
+  <p class="script">You deserve lovely things.</p>
+  <p class="copy">And hey… you're not getting older, you're just becoming a limited edition, Naody. 🎀</p>
+  <button class="btn" onclick="showPage('page1')">Read it again ♡</button>
+  <p class="note">happy birthday, Naody Nessa Billa</p>
+ </div>
+</section>
+
+<script>
+// GANTI PIN DI SINI JIKA INGIN DIUBAH (Default: 041209 -> 04 Desember 2009)
+const SECRET_PIN = '041209';
+let currentPin = '';
+
+function showPage(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.add('hide'));
+  const p=document.getElementById(id);
+  p.classList.remove('hide');
+  p.classList.add('fade');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id === 'page2') clearPin();
+}
+
+function updateDots(){
+  const dots = document.querySelectorAll('#dots .dot');
+  dots.forEach((dot, idx) => {
+    if(idx < currentPin.length) dot.classList.add('filled');
+    else dot.classList.remove('filled');
+  });
+}
+
+function pressKey(num){
+  if(currentPin.length < 6){
+    currentPin += num;
+    updateDots();
+    if(currentPin.length === 6){
+      checkPin();
+    }
+  }
+}
+
+function delKey(){
+  currentPin = currentPin.slice(0, -1);
+  updateDots();
+}
+
+function clearPin(){
+  currentPin = '';
+  updateDots();
+  document.getElementById('message').textContent = 'hint: tanggal lahirmu (DDMMYY)';
+}
+
+function checkPin(){
+  const msg = document.getElementById('message');
+  if(currentPin === SECRET_PIN){
+    msg.textContent = 'Unlocked! A little surprise is waiting ♡';
+    setTimeout(() => showPage('page3'), 450);
+  } else {
+    msg.textContent = 'Not quite! Try the secret date again ♡';
+    setTimeout(() => {
+      currentPin = '';
+      updateDots();
+    }, 600);
+  }
+}
+</script>
+</body>
+</html>
