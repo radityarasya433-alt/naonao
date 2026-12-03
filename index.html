@@ -44,19 +44,6 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
 .btn.small{padding:9px 16px;font-size:12px;margin-top:0}
 .note{font-size:12px;color:#a47a88;margin:12px}
 
-/* TOMBOL MUSIK MELAYANG */
-.music-fab{
-  position:fixed;right:16px;bottom:16px;z-index:120;
-  display:inline-flex;align-items:center;gap:6px;
-  padding:10px 15px;border-radius:999px;
-  border:1px solid var(--line);background:#fffaf5ee;color:var(--darkrose);
-  font:500 12px 'DM Sans',sans-serif;cursor:pointer;
-  box-shadow:0 8px 20px #80546322;backdrop-filter:blur(6px);
-  transition:.2s;
-}
-.music-fab:hover{background:#fff;transform:translateY(-2px)}
-.music-fab.playing{background:#f3dce2;border-color:var(--rose)}
-
 /* KEYPAD / TOMBOL PIN */
 .pin-dots{
   display:flex;justify-content:center;gap:12px;margin:18px 0 10px;
@@ -120,7 +107,7 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
 .gallery-grid .photo-frame:hover{transform:rotate(0deg) scale(1.03)}
 .gallery-grid .photo-caption{font-size:20px;margin-top:8px}
 
-/* QUIZ & VIDEO / ANIMASI */
+/* QUIZ & ANIMASI */
 .quiz-box{
   width:100%;max-width:348px;text-align:left;margin:10px auto;
   position:relative;z-index:2;
@@ -153,19 +140,68 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
 .quiz-nav{
   display:flex;justify-content:space-between;gap:10px;margin-top:12px;
 }
-.video-box{
-  width:100%;max-width:290px;margin:12px auto;border-radius:16px;
-  overflow:hidden;border:1px solid #f0e3e5;background:#fff;
-  box-shadow:0 10px 24px #9d6b7a18;position:relative;z-index:2;
+
+/* LILIN & WISH CARD */
+.candle-stage{
+  width:100%;max-width:320px;background:#fffdf9;border:1px solid #f0e3e5;
+  border-radius:18px;padding:22px 18px;margin:12px auto;position:relative;z-index:2;
 }
-.video-box video{
-  width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#f6e9ec;
+.cake-wrap{
+  display:flex;flex-direction:column;align-items:center;margin:8px 0 14px;
 }
-.anim-stage{
-  width:100%;max-width:290px;padding:16px;border-radius:16px;
-  background:#fffdf9;border:1px dashed var(--rose);margin:10px auto;
-  position:relative;z-index:2;
+.candle{
+  width:14px;height:44px;background:linear-gradient(180deg,#fff,#f3dce2);
+  border:1px solid var(--line);border-radius:6px 6px 2px 2px;position:relative;
 }
+.flame{
+  width:14px;height:22px;background:radial-gradient(circle at 50% 70%,#fff59d,#ffb74d 60%,#ff7043);
+  border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  position:absolute;top:-24px;left:-1px;
+  animation:flicker .45s infinite alternate;
+  box-shadow:0 0 14px #ffb74d99;
+  transition:opacity .25s,transform .25s;
+}
+.flame.blown{
+  opacity:0;transform:scale(0.2);animation:none;
+}
+@keyframes flicker{
+  from{transform:scale(0.96) rotate(-2deg)}
+  to{transform:scale(1.05) rotate(2deg)}
+}
+.cake-tier{
+  width:140px;height:38px;background:#f3dce2;border:1px solid var(--line);
+  border-radius:12px 12px 6px 6px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:var(--darkrose);font-weight:500;
+}
+.cake-base{
+  width:176px;height:20px;background:#fff;border:1px solid var(--line);
+  border-radius:8px;margin-top:3px;
+}
+.wish-box{
+  margin-top:12px;padding:12px 14px;border-radius:12px;
+  background:#fcf5f7;border:1px dashed var(--rose);
+  font-size:13.5px;color:var(--darkrose);line-height:1.6;min-height:58px;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* 17 HARAPAN KECIL */
+.hope-card{
+  width:100%;max-width:340px;background:#fffdf9;border:1px solid #f0e3e5;
+  border-radius:18px;padding:22px 18px;margin:12px auto;position:relative;z-index:2;
+}
+.hope-badge{
+  display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--darkrose);background:#f3dce2;padding:5px 12px;border-radius:999px;
+  margin-bottom:12px;font-weight:500;
+}
+.hope-text{
+  font-family:'Playfair Display',serif;font-size:18px;color:var(--darkrose);
+  line-height:1.6;min-height:76px;display:flex;align-items:center;justify-content:center;
+}
+.hope-controls{
+  display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap;
+}
+
 .petal{
   position:fixed;top:-24px;font-size:16px;pointer-events:none;z-index:99;
   animation:fallPetal linear forwards;
@@ -196,16 +232,6 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
 </head>
 <body>
 
-<button class="music-fab" id="musicBtn" onclick="toggleMusic()" aria-label="Putar atau jeda musik">
-  <span id="musicIcon">🎵</span>
-  <span id="musicLabel">Musik</span>
-</button>
-
-<!-- GANTI LINK/FILE LAGU DI SINI (misal: "lagu-ulang-tahun.mp3") -->
-<audio id="bgMusic" loop preload="auto">
-  <source src="https://j.top4top.io/m_3989zylhq0.mp3a" type="audio/mpeg">
-</audio>
-
 <!-- LAYAR 1: PEMBUKA -->
 <section class="screen hide" id="page1">
  <div class="card">
@@ -231,7 +257,7 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
     <div class="dot"></div><div class="dot"></div><div class="dot"></div>
     <div class="dot"></div><div class="dot"></div><div class="dot"></div>
   </div>
-  <p class="note" id="message" style="min-height:18px;margin:4px 0">hint: tanggal lahirmu (DDMMYY)</p>
+  <p class="note" id="message" style="min-height:18px;margin:4px 0">hint: tanggal lahirmu (TanggalBulanTahun)</p>
 
   <!-- Tombol Angka yang Bisa Dipencet -->
   <div class="keypad">
@@ -276,7 +302,6 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
 
   <!-- TEMPAT FOTO UTAMA -->
   <div class="photo-frame">
-    <!-- Ganti link src di bawah ini dengan nama file foto (misal: "foto1.jpg") -->
     <img src="https://i.imgur.com/xSMtFrK.jpeg" alt="Naody Nessa Billa">
     <p class="photo-caption">Naody Nessa Billa ♡</p>
   </div>
@@ -305,7 +330,6 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
   <h2 style="font-size:30px;color:var(--darkrose);margin-bottom:6px">Pretty Memories</h2>
   <p class="copy" style="margin:4px auto 12px">A few frames of someone who deserves all the happiness in the world.</p>
 
-  <!-- GANTI LINK SRC DI BAWAH DENGAN FOTO-FOTO NAODY -->
   <div class="gallery-grid">
     <div class="photo-frame">
       <img src="https://i.imgur.com/PcKL26a.jpeg" alt="Foto 1">
@@ -329,7 +353,7 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
  </div>
 </section>
 
-<!-- LAYAR 6 (BARU): 7 QUIZ UNIK BIKIN SENYUM -->
+<!-- LAYAR 6: 7 QUIZ UNIK BIKIN SENYUM -->
 <section class="screen hide" id="page6">
  <div class="card">
   <p class="eyebrow">seven little questions</p>
@@ -350,36 +374,64 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
     </div>
   </div>
 
-  <button class="btn" onclick="showPage('page7')">Next surprise ✨</button>
+  <button class="btn" onclick="showPage('page7')">Blow the candle 🕯️</button>
  </div>
 </section>
 
-<!-- LAYAR 7 (BARU): VIDEO & ANIMASI -->
+<!-- LAYAR 7: TIUP LILIN & WISH CARD -->
 <section class="screen hide" id="page7">
  <div class="card">
-  <p class="eyebrow">motion & sparkle</p>
-  <h2 style="font-size:28px;color:var(--darkrose)">A Little Moment</h2>
-  <p class="copy" style="margin:6px auto 10px;font-size:14px">Ganti <code>video-naody.mp4</code> dengan file videomu sendiri, lalu tekan tombol animasi di bawah.</p>
+  <p class="eyebrow">make a wish</p>
+  <h2 style="font-size:28px;color:var(--darkrose)">Sweet Seventeen Candle</h2>
+  <p class="copy" style="margin:6px auto 10px;font-size:13.5px">Tekan tombol tiup lilin lalu acak wish card buatmu hari ini.</p>
 
-  <!-- GANTI src VIDEO DENGAN FILE LOKAL ATAU LINK .mp4 -->
-  <div class="video-box">
-    <video id="momentVideo" controls playsinline poster="video_20261203_185341_B1YdNOST.mp4">
-      <source src="video-naody.mp4" type="video/mp4">
-      Browser Anda belum mendukung pemutar video.
-    </video>
+  <div class="candle-stage">
+    <div class="cake-wrap">
+      <div class="candle">
+        <div class="flame" id="candleFlame"></div>
+      </div>
+      <div class="cake-tier">17th Birthday ♡</div>
+      <div class="cake-base"></div>
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn small" onclick="blowCandle()">Tiup Lilin ✨</button>
+      <button class="btn secondary small" onclick="relightCandle()">Nyalakan Lagi</button>
+    </div>
+
+    <div class="wish-box" id="wishBox">
+      Klik "Tiup Lilin" atau "Acak Wish" untuk memunculkan pesan harapan ♡
+    </div>
+
+    <button class="btn secondary small" style="margin-top:10px" onclick="randomWish()">Acak Wish Lain 🎀</button>
   </div>
 
-  <div class="anim-stage">
-    <p style="font-size:13px;color:var(--text);margin-bottom:8px">Klik tombol di bawah untuk menebar animasi manis di layar:</p>
-    <button class="btn" style="margin-top:4px" onclick="spawnPetals(24)">Taburkan Animasi 🌸</button>
-  </div>
-
-  <button class="btn secondary" onclick="showPage('page8')">Go to final wish</button>
+  <button class="btn" onclick="showPage('page8')">See 17 little hopes →</button>
  </div>
 </section>
 
-<!-- LAYAR 8: PENUTUP -->
+<!-- LAYAR 8: 17 HARAPAN KECIL -->
 <section class="screen hide" id="page8">
+ <div class="card">
+  <p class="eyebrow">seventeen little notes</p>
+  <h2 style="font-size:28px;color:var(--darkrose)">17 Harapan untuk Usia 17</h2>
+  <p class="copy" style="margin:6px auto 10px;font-size:13.5px">Tekan tombol di bawah untuk membaca satu per satu.</p>
+
+  <div class="hope-card">
+    <span class="hope-badge" id="hopeCounter">HARAPAN #1 DARI 17</span>
+    <p class="hope-text" id="hopeText"></p>
+    <div class="hope-controls">
+      <button class="btn secondary small" onclick="prevHope()">← Sebelumnya</button>
+      <button class="btn small" onclick="nextHope()">Berikutnya →</button>
+    </div>
+  </div>
+
+  <button class="btn" onclick="showPage('page9')">Go to final wish ✨</button>
+ </div>
+</section>
+
+<!-- LAYAR 9: PENUTUP -->
+<section class="screen hide" id="page9">
  <div class="card">
   <p class="eyebrow">and one last wish</p>
   <div class="flower">✿</div>
@@ -397,106 +449,17 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
 const SECRET_PIN = '041209';
 let currentPin = '';
 
-// Kontrol Musik + Fallback Melodi Lembut (Web Audio API)
-const bgMusic = document.getElementById('bgMusic');
-const momentVideo = document.getElementById('momentVideo');
-let isMusicPlaying = false;
-let synthTimer = null;
-let audioCtx = null;
-
-const melodyNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 698.46, 659.25];
-let noteIdx = 0;
-
-function playSoftTone(freq){
-  try {
-    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if(audioCtx.state === 'suspended') audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.08);
-    gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.65);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + 0.7);
-  } catch (e) {}
-}
-
-function startSynthLoop(){
-  stopSynthLoop();
-  playSoftTone(melodyNotes[noteIdx % melodyNotes.length]);
-  noteIdx++;
-  synthTimer = setInterval(() => {
-    playSoftTone(melodyNotes[noteIdx % melodyNotes.length]);
-    noteIdx++;
-  }, 650);
-}
-
-function stopSynthLoop(){
-  if(synthTimer){
-    clearInterval(synthTimer);
-    synthTimer = null;
-  }
-}
-
-function updateMusicUI(playing){
-  isMusicPlaying = playing;
-  const btn = document.getElementById('musicBtn');
-  const icon = document.getElementById('musicIcon');
-  const label = document.getElementById('musicLabel');
-  if(playing){
-    btn.classList.add('playing');
-    icon.textContent = '⏸';
-    label.textContent = 'Jeda';
-  } else {
-    btn.classList.remove('playing');
-    icon.textContent = '🎵';
-    label.textContent = 'Musik';
-  }
-}
-
-async function startMusic(){
-  try {
-    await bgMusic.play();
-    stopSynthLoop();
-    updateMusicUI(true);
-  } catch (err) {
-    startSynthLoop();
-    updateMusicUI(true);
-  }
-}
-
-function pauseMusic(){
-  bgMusic.pause();
-  stopSynthLoop();
-  updateMusicUI(false);
-}
-
-function toggleMusic(){
-  if(isMusicPlaying) pauseMusic();
-  else startMusic();
-}
-
-// Otomatis jeda musik saat video diputar agar suara video tidak bertabrakan
-momentVideo.addEventListener('play', () => {
-  if(isMusicPlaying) pauseMusic();
-});
-
 function showPage(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.add('hide'));
   const p=document.getElementById(id);
   p.classList.remove('hide');
   p.classList.add('fade');
   window.scrollTo({top:0,behavior:'smooth'});
-  if(id !== 'page7' && !momentVideo.paused){
-    momentVideo.pause();
-  }
   if(id === 'page2') clearPin();
   if(id === 'page6') renderQuiz(0);
-  if(id === 'page7' || id === 'page8') spawnPetals(14);
+  if(id === 'page7') relightCandle();
+  if(id === 'page8') renderHope(0);
+  if(id === 'page9') spawnPetals(16);
 }
 
 function updateDots(){
@@ -532,7 +495,6 @@ function checkPin(){
   const msg = document.getElementById('message');
   if(currentPin === SECRET_PIN){
     msg.textContent = 'Unlocked! A little surprise is waiting ♡';
-    startMusic();
     spawnPetals(20);
     setTimeout(() => showPage('page3'), 450);
   } else {
@@ -679,6 +641,68 @@ function nextQuiz(){
 
 function prevQuiz(){
   renderQuiz(quizIndex - 1);
+}
+
+// KREASI LILIN & WISH CARD
+const wishes = [
+  "Semoga di usia 17 ini kamu makin sering merasa damai dengan dirimu sendiri.",
+  "Semoga hal-hal baik yang kamu tunggu pelan-pelan datang tanpa bikin kamu kelelahan.",
+  "Semoga setiap hari selalu ada alasan kecil yang bikin kamu tersenyum tulus.",
+  "Semoga langkahmu ke depan selalu ditemani orang-orang yang menghargai kamu apa adanya.",
+  "Semoga mimpi-mimpi yang kamu simpan diam-diam menemukan jalannya untuk terwujud."
+];
+
+function blowCandle(){
+  document.getElementById('candleFlame').classList.add('blown');
+  spawnPetals(22);
+  randomWish();
+}
+
+function relightCandle(){
+  document.getElementById('candleFlame').classList.remove('blown');
+}
+
+function randomWish(){
+  const picked = wishes[Math.floor(Math.random() * wishes.length)];
+  document.getElementById('wishBox').textContent = picked;
+}
+
+// KREASI 17 HARAPAN KECIL
+const hopes = [
+  "Selalu diberi kesehatan fisik dan pikiran yang tenang.",
+  "Tidak merasa sendirian saat hari-hari terasa berat.",
+  "Makin percaya diri dengan potensi dan caramu sendiri.",
+  "Dikelilingi teman-teman yang hangat dan jujur.",
+  "Punya waktu istirahat yang cukup di tengah kesibukan.",
+  "Selalu menemukan rasa syukur dari hal-hal sederhana.",
+  "Berani mencoba hal baru tanpa takut salah langkah.",
+  "Semakin dekat dengan target dan rencana baikmu.",
+  "Tidak lagi menyalahkan diri atas hal di luar kendali.",
+  "Selalu disambut kabar baik di waktu yang tepat.",
+  "Punya ruang aman untuk bercerita kapan pun dibutuhkan.",
+  "Makin bijak menyikapi perubahan di usia remaja akhir.",
+  "Selalu dimudahkan dalam urusan sekolah dan keseharian.",
+  "Jauh dari hal-hal yang menguras energi tanpa arti.",
+  "Tetap menjadi pribadi yang tulus dan membawa hangat.",
+  "Selalu merasa cukup dan layak atas kebahagiaan.",
+  "Memasuki tahun ke-17 dengan hati yang lebih ringan dan penuh harap."
+];
+
+let hopeIndex = 0;
+
+function renderHope(idx){
+  hopeIndex = (idx + hopes.length) % hopes.length;
+  document.getElementById('hopeCounter').textContent = `HARAPAN #${hopeIndex + 1} DARI ${hopes.length}`;
+  document.getElementById('hopeText').textContent = hopes[hopeIndex];
+}
+
+function nextHope(){
+  renderHope(hopeIndex + 1);
+  spawnPetals(6);
+}
+
+function prevHope(){
+  renderHope(hopeIndex - 1);
 }
 
 function spawnPetals(count = 18){
