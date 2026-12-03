@@ -124,7 +124,7 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
 <body>
 
 <!-- LAYAR 1: PEMBUKA -->
-<section class="screen" id="page1">
+<section class="screen hide" id="page1">
  <div class="card">
   <p class="eyebrow">a little something for you</p>
   <div class="flower">୨୧</div>
@@ -136,8 +136,8 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
  </div>
 </section>
 
-<!-- LAYAR 2: PASSWORD TOMBOL PIN -->
-<section class="screen hide" id="page2">
+<!-- LAYAR 2: PASSWORD TOMBOL PIN (TAMPILAN AWAL) -->
+<section class="screen" id="page2">
  <div class="card">
   <p class="eyebrow">a tiny secret</p>
   <h2 style="font-size:30px;margin:8px 0;color:var(--darkrose)">One little lock</h2>
@@ -148,7 +148,7 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
     <div class="dot"></div><div class="dot"></div><div class="dot"></div>
     <div class="dot"></div><div class="dot"></div><div class="dot"></div>
   </div>
-  <p class="note" id="message" style="min-height:18px;margin:4px 0">hint: tanggal lahirmu (Masa Ga Inget)</p>
+  <p class="note" id="message" style="min-height:18px;margin:4px 0">hint: tanggal lahirmu (DDMMYY)</p>
 
   <!-- Tombol Angka yang Bisa Dipencet -->
   <div class="keypad">
@@ -261,7 +261,7 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
 </section>
 
 <script>
-// GANTI PIN DI SINI JIKA INGIN DIUBAH (Default: 041209 -> 04 Desember 2009)
+// PIN aktif: 041209 (04 Desember 2009)
 const SECRET_PIN = '041209';
 let currentPin = '';
 
