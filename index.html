@@ -41,7 +41,21 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
 }
 .btn:hover{background:#9b7180;transform:translateY(-2px)}
 .btn.secondary{background:#f2e2e7;color:var(--darkrose);margin-top:10px}
+.btn.small{padding:9px 16px;font-size:12px;margin-top:0}
 .note{font-size:12px;color:#a47a88;margin:12px}
+
+/* TOMBOL MUSIK MELAYANG */
+.music-fab{
+  position:fixed;right:16px;bottom:16px;z-index:120;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:10px 15px;border-radius:999px;
+  border:1px solid var(--line);background:#fffaf5ee;color:var(--darkrose);
+  font:500 12px 'DM Sans',sans-serif;cursor:pointer;
+  box-shadow:0 8px 20px #80546322;backdrop-filter:blur(6px);
+  transition:.2s;
+}
+.music-fab:hover{background:#fff;transform:translateY(-2px)}
+.music-fab.playing{background:#f3dce2;border-color:var(--rose)}
 
 /* KEYPAD / TOMBOL PIN */
 .pin-dots{
@@ -108,12 +122,17 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
 
 /* QUIZ & VIDEO / ANIMASI */
 .quiz-box{
-  width:100%;max-width:340px;text-align:left;margin:12px auto;
+  width:100%;max-width:348px;text-align:left;margin:10px auto;
   position:relative;z-index:2;
+}
+.quiz-top{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  color:#a47a88;margin-bottom:8px;
 }
 .quiz-q{
   font-size:15px;font-weight:500;color:var(--darkrose);
-  margin-bottom:12px;line-height:1.5;
+  margin-bottom:12px;line-height:1.5;min-height:45px;
 }
 .quiz-options{
   display:flex;flex-direction:column;gap:9px;
@@ -126,9 +145,13 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
 .quiz-opt:hover{background:#f9eef1;border-color:var(--rose)}
 .quiz-opt.picked{background:#f3dce2;border-color:var(--darkrose);color:var(--darkrose);font-weight:500}
 .quiz-feedback{
-  min-height:42px;margin-top:12px;padding:10px 12px;border-radius:12px;
+  min-height:48px;margin-top:12px;padding:10px 12px;border-radius:12px;
   background:#fffdf9;border:1px dashed var(--line);font-size:13px;
   color:var(--darkrose);line-height:1.5;text-align:center;
+  display:flex;align-items:center;justify-content:center;
+}
+.quiz-nav{
+  display:flex;justify-content:space-between;gap:10px;margin-top:12px;
 }
 .video-box{
   width:100%;max-width:290px;margin:12px auto;border-radius:16px;
@@ -172,6 +195,16 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
 </style>
 </head>
 <body>
+
+<button class="music-fab" id="musicBtn" onclick="toggleMusic()" aria-label="Putar atau jeda musik">
+  <span id="musicIcon">🎵</span>
+  <span id="musicLabel">Musik</span>
+</button>
+
+<!-- GANTI LINK/FILE LAGU DI SINI (misal: "lagu-ulang-tahun.mp3") -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="lagu-ulang-tahun.mp3" type="audio/mpeg">
+</audio>
 
 <!-- LAYAR 1: PEMBUKA -->
 <section class="screen hide" id="page1">
@@ -292,25 +325,29 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
     </div>
   </div>
 
-  <button class="btn" onclick="showPage('page6')">Play a tiny quiz ♡</button>
+  <button class="btn" onclick="showPage('page6')">Play 7 little quizzes ♡</button>
  </div>
 </section>
 
-<!-- LAYAR 6 (BARU): MINI QUIZ BIKIN SENYUM -->
+<!-- LAYAR 6 (BARU): 7 QUIZ UNIK BIKIN SENYUM -->
 <section class="screen hide" id="page6">
  <div class="card">
-  <p class="eyebrow">quick check-in</p>
-  <h2 style="font-size:28px;color:var(--darkrose)">Little Birthday Quiz</h2>
-  <p class="copy" style="margin:6px auto 10px;font-size:14px">Jawab jujur ya, nggak ada nilai jelek kok di hari ulang tahun.</p>
+  <p class="eyebrow">seven little questions</p>
+  <h2 style="font-size:28px;color:var(--darkrose)">Naody's Quiz Edition</h2>
+  <p class="copy" style="margin:4px auto 10px;font-size:13.5px">Santai saja, jawab pakai insting ulang tahunmu.</p>
 
   <div class="quiz-box">
-    <p class="quiz-q" id="quizQuestion">1. Di umur ke-17 ini, mode Naody hari ini lagi pengen ngapain?</p>
-    <div class="quiz-options" id="quizOptions">
-      <button class="quiz-opt" onclick="pickQuiz(0, this)">A. Makan enak sambil rebahan santai</button>
-      <button class="quiz-opt" onclick="pickQuiz(1, this)">B. Jalan-jalan cari udara segar & foto lucu</button>
-      <button class="quiz-opt" onclick="pickQuiz(2, this)">C. Senyum-senyum sendiri baca ucapan manis</button>
+    <div class="quiz-top">
+      <span id="quizCounter">SOAL 1 / 7</span>
+      <span id="quizTag">MODE HARI INI</span>
     </div>
+    <p class="quiz-q" id="quizQuestion"></p>
+    <div class="quiz-options" id="quizOptions"></div>
     <div class="quiz-feedback" id="quizFeedback">Pilih salah satu jawaban di atas buat lihat reaksinya ♡</div>
+    <div class="quiz-nav">
+      <button class="btn secondary small" onclick="prevQuiz()">← Sebelumnya</button>
+      <button class="btn small" onclick="nextQuiz()">Berikutnya →</button>
+    </div>
   </div>
 
   <button class="btn" onclick="showPage('page7')">Next surprise ✨</button>
@@ -326,7 +363,7 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
 
   <!-- GANTI src VIDEO DENGAN FILE LOKAL ATAU LINK .mp4 -->
   <div class="video-box">
-    <video controls playsinline poster="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80">
+    <video id="momentVideo" controls playsinline poster="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80">
       <source src="video-naody.mp4" type="video/mp4">
       Browser Anda belum mendukung pemutar video.
     </video>
@@ -360,13 +397,105 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.2;color:var(--darkrose);margin:1
 const SECRET_PIN = '041209';
 let currentPin = '';
 
+// Kontrol Musik + Fallback Melodi Lembut (Web Audio API)
+const bgMusic = document.getElementById('bgMusic');
+const momentVideo = document.getElementById('momentVideo');
+let isMusicPlaying = false;
+let synthTimer = null;
+let audioCtx = null;
+
+const melodyNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 698.46, 659.25];
+let noteIdx = 0;
+
+function playSoftTone(freq){
+  try {
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.65);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.7);
+  } catch (e) {}
+}
+
+function startSynthLoop(){
+  stopSynthLoop();
+  playSoftTone(melodyNotes[noteIdx % melodyNotes.length]);
+  noteIdx++;
+  synthTimer = setInterval(() => {
+    playSoftTone(melodyNotes[noteIdx % melodyNotes.length]);
+    noteIdx++;
+  }, 650);
+}
+
+function stopSynthLoop(){
+  if(synthTimer){
+    clearInterval(synthTimer);
+    synthTimer = null;
+  }
+}
+
+function updateMusicUI(playing){
+  isMusicPlaying = playing;
+  const btn = document.getElementById('musicBtn');
+  const icon = document.getElementById('musicIcon');
+  const label = document.getElementById('musicLabel');
+  if(playing){
+    btn.classList.add('playing');
+    icon.textContent = '⏸';
+    label.textContent = 'Jeda';
+  } else {
+    btn.classList.remove('playing');
+    icon.textContent = '🎵';
+    label.textContent = 'Musik';
+  }
+}
+
+async function startMusic(){
+  try {
+    await bgMusic.play();
+    stopSynthLoop();
+    updateMusicUI(true);
+  } catch (err) {
+    startSynthLoop();
+    updateMusicUI(true);
+  }
+}
+
+function pauseMusic(){
+  bgMusic.pause();
+  stopSynthLoop();
+  updateMusicUI(false);
+}
+
+function toggleMusic(){
+  if(isMusicPlaying) pauseMusic();
+  else startMusic();
+}
+
+// Otomatis jeda musik saat video diputar agar suara video tidak bertabrakan
+momentVideo.addEventListener('play', () => {
+  if(isMusicPlaying) pauseMusic();
+});
+
 function showPage(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.add('hide'));
   const p=document.getElementById(id);
   p.classList.remove('hide');
   p.classList.add('fade');
   window.scrollTo({top:0,behavior:'smooth'});
+  if(id !== 'page7' && !momentVideo.paused){
+    momentVideo.pause();
+  }
   if(id === 'page2') clearPin();
+  if(id === 'page6') renderQuiz(0);
   if(id === 'page7' || id === 'page8') spawnPetals(14);
 }
 
@@ -403,6 +532,7 @@ function checkPin(){
   const msg = document.getElementById('message');
   if(currentPin === SECRET_PIN){
     msg.textContent = 'Unlocked! A little surprise is waiting ♡';
+    startMusic();
     spawnPetals(20);
     setTimeout(() => showPage('page3'), 450);
   } else {
@@ -414,17 +544,141 @@ function checkPin(){
   }
 }
 
-const quizReplies = [
-  "Valid banget! Hari ulang tahun emang paling pas buat manjain diri pakai makanan favorit tanpa buru-buru ♡",
-  "Setuju! Udara segar + foto estetik bikin hari ke-17 makin berkesan ✨",
-  "Ketahuan nih senyumnya udah mulai kelihatan ya, Naody 🎀"
+const quizzes = [
+  {
+    tag: "MODE HARI INI",
+    q: "1. Di umur ke-17 ini, mode Naody hari ini lagi pengen ngapain?",
+    options: [
+      "A. Makan enak sambil rebahan santai",
+      "B. Jalan-jalan cari udara segar & foto lucu",
+      "C. Senyum-senyum sendiri baca ucapan manis"
+    ],
+    replies: [
+      "Valid banget! Hari ulang tahun emang paling pas buat manjain diri pakai makanan favorit tanpa buru-buru ♡",
+      "Setuju! Udara segar + foto estetik bikin hari ke-17 makin berkesan ✨",
+      "Ketahuan nih senyumnya udah mulai kelihatan ya, Naody 🎀"
+    ]
+  },
+  {
+    tag: "STATUS USIA",
+    q: "2. Sekarang resmi sweet seventeen! Rasanya gimana jadi anak 17 tahun?",
+    options: [
+      "A. Berasa makin dewasa dikit (tapi tetep pengen jajan)",
+      "B. Deg-degan campur excited nunggu kejutan",
+      "C. Biasa aja, yang penting bahagia terus"
+    ],
+    replies: [
+      "Dewasa boleh, jajan mah wajib! Semoga dompet dan mood sama-sama aman ya ✨",
+      "Semoga kejutannya selalu berupa hal-hal baik yang bikin hati lega ♡",
+      "Jawaban paling tenang dan paling win—bahagia terus ya, Naody!"
+    ]
+  },
+  {
+    tag: "LAGU LATAR",
+    q: "3. Kalau hari ulang tahunmu punya soundtrack sendiri, temanya gimana?",
+    options: [
+      "A. Lagu lembut yang bikin hati adem",
+      "B. Beat ceria yang bikin pengen joget tipis",
+      "C. Campuran keduanya, tergantung mood jam segitu"
+    ],
+    replies: [
+      "Cocok buat nemenin sore tenang sambil mikirin hal-hal seru ke depan 🌸",
+      "Energi positifnya nular banget! Semoga harimu penuh ritme yang asik 🎶",
+      "Fleksibel banget—persis kayak kamu yang selalu punya cara sendiri buat menikmati hari."
+    ]
+  },
+  {
+    tag: "HADIAH DARI SEMESTA",
+    q: "4. Kalau semesta ngasih satu paket gratis hari ini, isinya apa?",
+    options: [
+      "A. Tidur nyenyak tanpa alarm & tanpa beban pikiran",
+      "B. Kabar baik yang udah lama ditunggu-tunggu",
+      "C. Waktu luang buat ketemu orang-orang yang bikin nyaman"
+    ],
+    replies: [
+      "Paket premium tuh! Semoga istirahatmu selalu berkualitas di usia baru ini 💤",
+      "Semoga kabar baiknya segera datang di waktu yang paling tepat buatmu ✨",
+      "Kehadiran orang yang bikin nyaman emang nggak pernah ada duanya ♡"
+    ]
+  },
+  {
+    tag: "MENU FAVORIT",
+    q: "5. Kue ulang tahun ideal versi Naody lebih ke arah mana?",
+    options: [
+      "A. Manis lembut dengan tema pastel lucu",
+      "B. Cokelat / matcha yang bikin nagih",
+      "C. Apa aja, asal ada lilin buat ditiup sambil make a wish"
+    ],
+    replies: [
+      "Udah kayak estetik kartu ini banget, pastel dan manis 🎀",
+      "Pilihan aman yang selalu berhasil naikin mood seketika 🍰",
+      "Setuju—bagian paling serunya tetap momen make a wish-nya!"
+    ]
+  },
+  {
+    tag: "DOA SINGKAT",
+    q: "6. Satu kata yang paling pengen kamu bawa ke umur 17?",
+    options: [
+      "A. Cukup (cukup bahagia, cukup istirahat, cukup tenang)",
+      "B. Berani (berani coba hal baru & ngejar mimpi)",
+      "C. Tumbuh (makin kenal diri sendiri & makin kuat)"
+    ],
+    replies: [
+      "Kata 'cukup' itu dalem banget—semoga kamu selalu merasa cukup dan dihargai ♡",
+      "Semoga setiap langkah beranimu selalu ditemani hal-hal baik ✨",
+      "Pelan-pelan bertumbuh di jalanmu sendiri ya, Naody ✿"
+    ]
+  },
+  {
+    tag: "PERTANYAAN TERAKHIR",
+    q: "7. Jujur nih, udah senyum belum sampai soal nomor 7 ini?",
+    options: [
+      "A. Udah senyum dari tadi sih hehe",
+      "B. Baru senyum tipis-tipis",
+      "C. Masih nahan senyum biar nggak ketahuan"
+    ],
+    replies: [
+      "Nah kan, misi tercapai! Happy sweet seventeen sekali lagi, Naody Nessa Billa ♡",
+      "Senyum tipis juga udah bikin harinya makin cerah kok ✨",
+      "Nggak usah ditahan-tahan, hari ini memang waktunya senyum lebih banyak 🎀"
+    ]
+  }
 ];
 
-function pickQuiz(idx, btn){
+let quizIndex = 0;
+
+function renderQuiz(idx){
+  quizIndex = (idx + quizzes.length) % quizzes.length;
+  const item = quizzes[quizIndex];
+  document.getElementById('quizCounter').textContent = `SOAL ${quizIndex + 1} / ${quizzes.length}`;
+  document.getElementById('quizTag').textContent = item.tag;
+  document.getElementById('quizQuestion').textContent = item.q;
+  document.getElementById('quizFeedback').textContent = 'Pilih salah satu jawaban di atas buat lihat reaksinya ♡';
+
+  const optContainer = document.getElementById('quizOptions');
+  optContainer.innerHTML = '';
+  item.options.forEach((optText, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = optText;
+    btn.onclick = () => pickQuiz(i, btn);
+    optContainer.appendChild(btn);
+  });
+}
+
+function pickQuiz(optIdx, btn){
   document.querySelectorAll('#quizOptions .quiz-opt').forEach(el => el.classList.remove('picked'));
   btn.classList.add('picked');
-  document.getElementById('quizFeedback').textContent = quizReplies[idx];
+  document.getElementById('quizFeedback').textContent = quizzes[quizIndex].replies[optIdx];
   spawnPetals(10);
+}
+
+function nextQuiz(){
+  renderQuiz(quizIndex + 1);
+}
+
+function prevQuiz(){
+  renderQuiz(quizIndex - 1);
 }
 
 function spawnPetals(count = 18){
